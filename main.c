@@ -1,3 +1,23 @@
 #include <stdio.h>
-int f(int x){static int s=0;s+=x;return s;}
-int main(void){int n,a=0;scanf("%d",&n);if(n<1||n>10){printf("NG");return 0;}for(int i=1;i<=n;i++){a=f(i*2);}printf("%d",a);return 0;}
+int sum(int value)//関数sumが呼び出されるたびにstatic変数totalにvalueを足す演算をする。
+{
+    static int total=0;
+    total+=value;
+    return total;
+}
+int main(void)
+{
+    int number,answer=0;
+    scanf("%d",&number);
+    if(number<1||number>10)//読み込んだnumberが1未満10超過であった場合、NGと表示する。
+    {
+        printf("NG");
+        return 0;
+    }
+    for(int multiple=1;multiple<=number;multiple++)
+    {
+        answer=sum(multiple*2);
+    }
+    printf("%d",answer);
+    return 0;
+    }
